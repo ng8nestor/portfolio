@@ -1,0 +1,1 @@
+Put actual project screenshots or captures in this folder. Set the project's screenshot.src and screenshot.alt in src/data/projects.ts. With no screenshot, the component displays an explicit reserved-space message. Never use fabricated UI or stock product images as proof.

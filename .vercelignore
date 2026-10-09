@@ -1,0 +1,9 @@
+.git
+.npm-cache
+.vercel-cache
+.browser
+verification
+node_modules
+dist
+.env*
+**/.DS_Store

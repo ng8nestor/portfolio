@@ -1,0 +1,44 @@
+export type Project = {
+  id: string
+  name: string
+  tagline: string
+  status: 'live' | 'wip'
+  category: string
+  description: string[]
+  technicalDecisions: { title: string; body: string }[]
+  stack: string[]
+  repo?: string
+  demo?: string
+  logo?: string
+  logoBackground?: string
+}
+
+export const projects: Project[] = [
+  {
+    id: 'nest-finance', name: 'nest finance', status: 'live', category: 'Personal finance',
+    tagline: 'Debt payoff planner that shows you what interest is actually costing you.',
+    repo: 'https://github.com/ng8nestor/nest-finance',
+    demo: 'https://nest-finance-nine.vercel.app',
+    logo: '/logos/brand%20copy/nest-logo.png',
+    stack: ['React', 'Vite', 'Supabase (Postgres, Auth, Row Level Security)', 'Recharts', 'Vercel'],
+    description: [
+      'A personal finance app for people carrying balances across several credit cards. You add your cards with their balances, APRs, and minimums, and nest finance models what happens next: how much interest each card is bleeding per month, which one to attack first, and how the payoff date moves when you change what you pay.',
+      'The core of it is the Debt Command Center. It ranks your cards by both avalanche (highest APR first) and snowball (smallest balance first), then runs a month-by-month amortization forward so you can see the two strategies diverge instead of just being told which is mathematically optimal.',
+    ],
+    technicalDecisions: [
+      { title: 'The database is the security boundary.', body: 'Authorization lives in the database, not the application. Every table has Row Level Security policies keyed to auth.uid(), so Postgres itself refuses to return another user’s rows. The application never filters by user ID, because a filter you can forget isn’t a security boundary. I verified isolation by signing into a second account in a private window and confirming an empty card list rather than assuming the policies worked.' },
+      { title: 'Money stays decimal.', body: 'Money is numeric(12,2) throughout, never a float. Floating-point cents drift, and a debt payoff simulator that’s off by a penny per month compounds into a wrong payoff date.' },
+    ],
+  },
+  {
+    id: 'reprise', name: 'reprise', status: 'wip', category: 'Applied AI',
+    logo: '/logos/reprise_logo%20copy.png', logoBackground: '#C54C6D',
+    tagline: 'A daily review for the highlights in my physical books.',
+    stack: ['TypeScript', 'React', 'Claude API', 'Supabase', 'Zod', 'Vercel'],
+    description: [
+      "A capture-and-review app for the books I read on paper. I photograph a highlighted page, and Claude's vision API extracts each passage, its highlighter color, and my handwritten margin codes: pink for the claim, yellow for the evidence, pen codes like RCT or n= for what kind of evidence it is. I correct anything it got wrong, then save.",
+      'Each day it resurfaces 5–10 highlights using spaced repetition, so passages I already know come back less often. Currently building the extraction pipeline and evaluating it against 20 hand-labeled pages from my own books, with accuracy measured per field.',
+    ],
+    technicalDecisions: [],
+  },
+]
