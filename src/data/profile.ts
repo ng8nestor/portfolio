@@ -5,6 +5,10 @@ export type Profile = {
   email: string
   about: string | null
   aboutPrompt: string
+  /** A line from the about copy, set large as a pull quote. */
+  pullQuote: string
+  /** Root URL of a résumé PDF in public/, or null to hide every résumé link. */
+  resume: string | null
   links: { label: string; href: string }[]
 }
 
@@ -21,6 +25,9 @@ I'm drawn to the point where engineering meets design. A correct answer presente
 
 Right now I'm working toward a full-time software engineering role, with an interest in AI and backend systems. Outside of code, I follow soccer closely enough that it's turned into a machine learning project.`,
   aboutPrompt: 'TODO: 100–150 words in your own voice. What pulled you into computer science? What kinds of problems do you like working on? Connect one thing outside of code to the way you think. End with what you want to do next.',
+  pullQuote: 'A correct answer presented badly is still a bad answer.',
+  // TODO: Add your résumé PDF to public/ (for example public/resume.pdf) and set this to '/resume.pdf'.
+  resume: null,
   links: [
     { label: 'GitHub', href: 'https://github.com/ng8nestor' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nestorgonzalez8' },

@@ -80,8 +80,8 @@ function VideoPlayer({ video }: { video: Video }) {
 }
 
 export function VideoSection() {
-  return <section id="films" className="section" aria-label="Videos and previews">
-    <SectionHeading number="02" title="Videos.">
+  return <section id="films" className="section" aria-label="Films">
+    <SectionHeading number="02" title="Films.">
       <a className="text-link" href="https://www.youtube.com/@ng8.nestor" target="_blank" rel="noreferrer">Visit my YouTube</a>
     </SectionHeading>
     <div className="video-grid">

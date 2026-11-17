@@ -29,6 +29,7 @@ export default function TravelMap() {
   const countryPaths = [...atlas.countries]
   const visits = cities.reduce((total, city) => total + city.years.length, 0)
   const years = cities.flatMap(city => city.years)
+  const countries = new Set(cities.map(city => city.countryCode)).size
   const originPoint = projection(origin.coordinates) ?? [0, 0]
   const flight = active ? flightTo(active.coordinates) : null
   const activePoint = markers.find(point => point.id === activeId)
@@ -96,7 +97,11 @@ export default function TravelMap() {
         {shown ? <>
           <DestinationCard city={shown} />
           <div className="travel-story"><h4>Travel story</h4><p className={shown.story ? '' : 'muted'}>{shown.story ?? `TODO: Add memories, favorite spots, and photos from ${shown.name}.`}</p>{shown.favoriteSpots.length ? <ul>{shown.favoriteSpots.map(spot => <li key={spot}>{spot}</li>)}</ul> : null}{shown.photos.map(photo => <figure key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" />{photo.caption ? <figcaption>{photo.caption}</figcaption> : null}</figure>)}</div>
-        </> : <div className="destination-empty"><span>Select a city</span><p>View visit years and travel notes.</p></div>}
+        </> : <div className="destination-empty travel-summary">
+          <span>{cities.length} cities, {countries} countries.</span>
+          <dl><div><dt>Visits</dt><dd>{visits}</dd></div><div><dt>First trip</dt><dd>{Math.min(...years)}</dd></div><div><dt>Latest</dt><dd>{Math.max(...years)}</dd></div></dl>
+          <p>Choose a city on the map or in the index.</p>
+        </div>}
       </div>
     </div>
   </section>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { movies } from '../data/movies'
-import { albums, artists, listeningFallback, spotifyProfile } from '../data/music'
+import { albums, artists, spotifyProfile } from '../data/music'
 import type { RecentTrack, SpotifyResponse } from '../data/music'
 import { shows } from '../data/shows'
 import { podcasts } from '../data/podcasts'
@@ -13,7 +13,8 @@ function isSpotifyResponse(value: unknown): value is SpotifyResponse {
   return typeof value.available === 'boolean' && Array.isArray(value.tracks) && value.tracks.every((track: unknown) => typeof track === 'object' && track !== null && 'id' in track && typeof track.id === 'string' && 'title' in track && typeof track.title === 'string' && 'artist' in track && typeof track.artist === 'string' && 'url' in track && typeof track.url === 'string' && track.url.startsWith('https://open.spotify.com/'))
 }
 
-function Listening() {
+/** Recent tracks from /api/spotify. Empty until the server is configured, so callers hide the module until then. */
+function useRecentTracks() {
   const [tracks, setTracks] = useState<RecentTrack[]>([])
   useEffect(() => {
     const controller = new AbortController()
@@ -28,15 +29,20 @@ function Listening() {
     void load()
     return () => controller.abort()
   }, [])
+  return tracks
+}
+
+function Listening({ tracks }: { tracks: RecentTrack[] }) {
   return <div className="listening-content">
     <div className="module-subhead"><span>Recently played</span><a href={spotifyProfile} className="text-link" target="_blank" rel="noreferrer">Spotify</a></div>
-    {tracks.length > 0 ? <ol className="track-list">{tracks.map(track => <li key={track.id}><a href={track.url} target="_blank" rel="noreferrer"><span>{track.title}</span><small>{track.artist}</small></a></li>)}</ol> : <div className="listening-fallback"><p>{listeningFallback.title}</p><span>{listeningFallback.description}</span></div>}
+    <ol className="track-list">{tracks.map(track => <li key={track.id}><a href={track.url} target="_blank" rel="noreferrer"><span>{track.title}</span><small>{track.artist}</small></a></li>)}</ol>
   </div>
 }
 
 export function Interests() {
+  const tracks = useRecentTracks()
   return <section id="index" className="section interests-section" aria-label="Personal interests">
-    <SectionHeading number="06" title="Personal index." />
+    <SectionHeading number="06" title="Personal index."><p>What I watch, listen to, and still want to do.</p></SectionHeading>
     <div className="interest-grid collection-grid">
       <article className="interest-module movie-module">
         <div className="module-heading"><h3>Favorite movies</h3></div>
@@ -54,7 +60,7 @@ export function Interests() {
           <div className="album-caption"><span>{String(index + 1).padStart(2, '0')}</span><div><h5>{album.title}</h5><p>{album.artist}</p></div></div>
           {album.note ? <p className="album-note">{album.note}</p> : null}
         </li>)}</ol>
-        <div className="music-extra"><div className="artist-area"><h4>Favorite artists</h4><ul className="artist-list" role="list">{artists.map(artist => <li key={artist.name}><span>{artist.name}</span></li>)}</ul></div><div className="listening-area"><Listening /></div></div>
+        <div className={`music-extra ${tracks.length > 0 ? '' : 'is-solo'}`}><div className="artist-area"><h4>Favorite artists</h4><ul className="artist-list" role="list">{artists.map(artist => <li key={artist.name}><span>{artist.name}</span></li>)}</ul><a href={spotifyProfile} className="text-link artist-spotify" target="_blank" rel="noreferrer">Listen on Spotify</a></div>{tracks.length > 0 ? <div className="listening-area"><Listening tracks={tracks} /></div> : null}</div>
       </article>
       <article className="interest-module screen-module">
         <div className="module-heading"><h3>Favorite TV shows</h3></div>

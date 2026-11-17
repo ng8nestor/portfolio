@@ -3,7 +3,7 @@ export type SectionLink = { id: string; label: string }
 export const sectionLinks: SectionLink[] = [
   { id: 'top', label: 'Home' },
   { id: 'work', label: 'Selected work' },
-  { id: 'films', label: 'Videos' },
+  { id: 'films', label: 'Films' },
   { id: 'about', label: 'About' },
   { id: 'books', label: 'Books' },
   { id: 'travel', label: 'Travel' },

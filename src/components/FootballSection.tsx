@@ -77,8 +77,26 @@ export function FootballTeamCard({ team }: { team: Football }) {
     {team.moment ? <div className="team-moment"><h4>{team.moment.title}</h4><p>{team.moment.story}</p></div> : null}
     {team.players.length > 0 ? <div className="team-favorites"><h4>Favorite players</h4>{team.players.map(player => <p key={player.name}>{player.name} — {player.note}</p>)}</div> : null}
     <div className="attended-heading"><h4>Matches attended</h4><span>{team.matches.length}</span></div>
-    {team.matches.length > 0 ? <div className="attended-list">{team.matches.map(match => <MatchCard key={match.id} match={match} team={team} />)}</div> : <div className="matches-empty"><p>No matches added yet.</p><span>Games, scores, stadiums, locations, and photos will appear here.</span></div>}
+    {team.matches.length > 0 ? <AttendedMatches team={team} /> : <div className="matches-empty"><p>No matches added yet.</p><span>Games, scores, stadiums, locations, and photos will appear here.</span></div>}
   </article>
+}
+
+/** Lead with the most memorable match; the rest stay one press away. */
+function AttendedMatches({ team }: { team: Football }) {
+  const [expanded, setExpanded] = useState(false)
+  const id = useId()
+  const ordered = [...team.matches].sort((a, b) => Number(Boolean(b.favorite)) - Number(Boolean(a.favorite)))
+  const [lead, ...rest] = ordered
+  return <div className="attended-list">
+    <MatchCard match={lead} team={team} />
+    {rest.length > 0 ? <>
+      <div id={id} className="attended-more" hidden={!expanded}>{rest.map(match => <MatchCard key={match.id} match={match} team={team} />)}</div>
+      <button className="attended-toggle" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(open => !open)}>
+        {expanded ? 'Show fewer matches' : `Show ${rest.length} more ${rest.length === 1 ? 'match' : 'matches'}`}<span className="sr-only"> for {team.shortName}</span>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+      </button>
+    </> : null}
+  </div>
 }
 
 export function FootballSection() {
