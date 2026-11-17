@@ -24,6 +24,7 @@ export function Projects() {
           <div className="project-title-row"><h3>{project.name}</h3><span className={`project-status ${project.status}`}><span aria-hidden="true" />{project.status === 'live' ? 'Live' : 'In progress'}</span></div>
           <p className="project-tagline">{project.tagline}</p>
           <div className="project-body">{project.description.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+          {project.media ? <img className="project-media" src={project.media.src} alt={project.media.alt} width={800} height={578} loading="lazy" decoding="async" /> : null}
           <ul className="stack-list" aria-label="Technology stack">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
           {project.repo || project.demo ? <div className="project-links">{project.demo ? <a className="project-demo" href={project.demo} target="_blank" rel="noreferrer">Open {project.name}</a> : null}{project.repo ? <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">Source code</a> : null}</div> : null}
         </div>

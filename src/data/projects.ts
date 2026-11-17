@@ -11,6 +11,7 @@ export type Project = {
   demo?: string
   logo?: string
   logoBackground?: string
+  media?: { src: string; alt: string }
 }
 
 export const projects: Project[] = [
@@ -20,6 +21,10 @@ export const projects: Project[] = [
     repo: 'https://github.com/ng8nestor/nest-finance',
     demo: 'https://nest-finance-nine.vercel.app',
     logo: '/logos/brand%20copy/nest-logo.png',
+    media: {
+      src: '/media/nest-finance-demo.gif',
+      alt: 'Screen recording of the nest finance dashboard: the interest bleed meter shows $357.95 a month in interest leaving your pocket ($4,295.40 over a year), above a credit-used bar at 51% and a choice between avalanche and snowball payoff strategies.',
+    },
     stack: ['React', 'Vite', 'Supabase (Postgres, Auth, Row Level Security)', 'Recharts', 'Vercel'],
     description: [
       'A personal finance app for people carrying balances across several credit cards. You add your cards with their balances, APRs, and minimums, and nest finance models what happens next: how much interest each card is bleeding per month, which one to attack first, and how the payoff date moves when you change what you pay.',
