@@ -25,8 +25,8 @@ export const books: Book[] = [
   { id: 'habits', title: 'Atomic Habits', author: 'James Clear', status: 'finished', notes: null, color: '#E7DCC6', ink: '#594321', height: 300 },
   { id: 'rich', title: 'Think and Grow Rich', author: 'Napoleon Hill', status: 'finished', notes: null, color: '#982C32', ink: '#FFFFFF', height: 309 },
   { id: 'friends', title: 'How to Win Friends and Influence People', author: 'Dale Carnegie', status: 'finished', notes: null, color: '#A52A28', ink: '#FFFFFF', height: 358 },
-  { id: 'discipline', title: 'Discipline Is Destiny', author: 'Ryan Holiday', status: 'reading', notes: null, color: '#EFEADC', ink: '#1E465C', height: 60 },
-  { id: 'wild', title: 'Wild at Heart', author: 'John Eldredge', status: 'reading', notes: null, color: '#4B4234', ink: '#FFFFFF', height: 60 },
+  { id: 'discipline', title: 'Discipline Is Destiny', author: 'Ryan Holiday', status: 'finished', notes: null, color: '#EFEADC', ink: '#1E465C', height: 304 },
+  { id: 'wild', title: 'Wild at Heart', author: 'John Eldredge', status: 'finished', notes: null, color: '#4B4234', ink: '#FFFFFF', height: 290 },
   { id: 'protocols', title: 'Protocols', author: 'Andrew Huberman', status: 'reading', notes: null, color: '#F2F0E9', ink: '#000000', height: 60 },
   { id: 'napoleon-a-life', title: 'Napoleon: A Life', author: 'Andrew Roberts', status: 'reading', notes: null, color: '#000000', ink: '#FFFFFF', height: 60 },
 ]

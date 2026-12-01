@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { sectionLinks } from '../data/navigation'
 
+/** Sections drawn on a dark band; the navigator switches to light marks over them. */
+const darkSections = new Set(['films'])
+
 export function SectionNavigator() {
   const [activeId, setActiveId] = useState('top')
 
@@ -49,7 +52,7 @@ export function SectionNavigator() {
     }
   }, [])
 
-  return <nav className="section-navigator" aria-label="Page sections">
+  return <nav className={`section-navigator ${darkSections.has(activeId) ? 'is-on-dark' : ''}`} aria-label="Page sections">
     <ol>{sectionLinks.map(link => <li key={link.id}>
       <a href={`#${link.id}`} aria-label={link.label} aria-current={activeId === link.id ? 'location' : undefined}>
         <span className="navigator-label" aria-hidden="true">{link.label}</span>
