@@ -57,7 +57,7 @@ The bundled world geometry is projected and rasterized once onto an offscreen ca
 
 ## Vercel
 
-Import the repository with the Vite preset. `vercel.json` sets the build/output and serverless function duration. No deployment account or public repository was assumed. See [Spotify setup](docs/spotify-setup.md) for the one-time OAuth process and production environment variables. All other features work without configuration.
+Vercel deploys `main` to production through its GitHub integration, and other branches get preview deployments; see [deployment](docs/deployment.md). `vercel.json` sets the build/output and serverless function duration. See [Spotify setup](docs/spotify-setup.md) for the one-time OAuth process and production environment variables. All other features work without configuration.
 
 ## Dependencies
 
