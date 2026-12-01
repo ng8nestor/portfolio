@@ -2700,3 +2700,10 @@ main .project-primary .engineering-body p { color:var(--stage-muted); font-size:
   .city-button { padding-left:37px; }
   .summary-stats dd { font-size:24px; }
 }
+
+/* Footer note: how the site was made, and where the hands-on engineering lives. */
+.footer-note { grid-column:1/-1; max-width:62ch; margin-top:74px; font-size:13px; line-height:1.6; color:var(--color-muted); }
+.footer-note a { color:var(--color-ink); text-decoration:underline; text-decoration-color:var(--color-rule); text-underline-offset:3px; transition:text-decoration-color .15s; }
+.footer-note a:hover { text-decoration-color:currentColor; }
+.footer-note + .footer-bottom { margin-top:18px; }
+@media(max-width:700px) { .footer-note { margin-top:40px; font-size:12px; } .footer-note + .footer-bottom { margin-top:14px; } }

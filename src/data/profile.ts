@@ -9,6 +9,10 @@ export type Profile = {
   pullQuote: string
   /** Root URL of a résumé PDF in public/, or null to hide every résumé link. */
   resume: string | null
+  /** How this site was made, shown in the footer and the README. */
+  siteNote: string
+  /** Project ids the footer points to for hands-on engineering work. Each needs a repo in projects.ts. */
+  engineeringWork: string[]
   links: { label: string; href: string }[]
 }
 
@@ -28,6 +32,8 @@ Right now I'm working toward a full-time software engineering role, with an inte
   pullQuote: 'A correct answer presented badly is still a bad answer.',
   // TODO: Add your résumé PDF to public/ (for example public/resume.pdf) and set this to '/resume.pdf'.
   resume: null,
+  siteNote: 'Built with Claude Code as an experiment in AI-assisted development.',
+  engineeringWork: ['nest-finance', 'reprise'],
   links: [
     { label: 'GitHub', href: 'https://github.com/ng8nestor' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nestorgonzalez8' },

@@ -1,5 +1,7 @@
 # Nestor Gonzalez — Code & curiosity
 
+Built with Claude Code as an experiment in AI-assisted development. For my own engineering work, see [nest finance](https://github.com/ng8nestor/nest-finance) and [reprise](https://github.com/ng8nestor/reprise).
+
 A personal portfolio with React, Vite, strict TypeScript, and Tailwind CSS v4. Typography leads; interactions reveal the details.
 
 ## Run
