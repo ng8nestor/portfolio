@@ -53,11 +53,11 @@ Cool paper `#F6F7F9`, true black `#000000`, Mexico flag green `#006847`, muted s
 
 Sections reveal as they enter the viewport; movie posters and album covers use a short stagger per row. Project technical decisions expand and collapse smoothly using accessible buttons. Travel flags crossfade while the selected city text settles into place. Book and artwork interactions have restrained motion. Reduced-motion preferences disable animations. Book spines lift and turn before the notes unfold from their binding. Book dialogs use the native modal for focus containment, Escape, and focus return. Common English-edition cover palettes inform the locally rendered spines; editions can differ.
 
-The bundled world geometry is projected and rasterized once onto an offscreen canvas. A staggered sample becomes three SVG dot paths. Visited countries remain blue as requested for the map; the active country and city are garnet. Great-circle routes start at NJ/NY and wrap the projection correctly. Overlapping targets fan apart with leader lines, with no zoom. Hover, focus, or selection shows a city label on the map and its flag-backed detail card. Arrow keys, Home, End, Enter, and Escape work on the map and city list.
+The bundled world geometry is projected and rasterized once onto an offscreen canvas. A staggered sample becomes three SVG dot paths. Visited countries are a light green; the active country and its cities use the site's green. Great-circle routes start at NJ/NY and wrap the projection correctly. Overlapping targets fan apart with leader lines, with no zoom. The map and the flag panel share one card above a city index grouped by country. Hovering or focusing a city shows its label, route, and flag; hovering a country highlights all its cities and shows its flag. Clicking keeps a place open and reveals its travel story. Arrow keys, Home, End, Enter, and Escape work on the map and city list.
 
 ## Vercel
 
-Import the repository with the Vite preset. `vercel.json` sets the build/output and serverless function duration. No deployment account or public repository was assumed. See [Spotify setup](docs/spotify-setup.md) for the one-time OAuth process and production environment variables. All other features work without configuration.
+Vercel deploys `main` to production through its GitHub integration, and other branches get preview deployments; see [deployment](docs/deployment.md). `vercel.json` sets the build/output and serverless function duration. See [Spotify setup](docs/spotify-setup.md) for the one-time OAuth process and production environment variables. All other features work without configuration.
 
 ## Dependencies
 
