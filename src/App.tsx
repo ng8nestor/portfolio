@@ -5,6 +5,7 @@ import { useScrollMotion } from './hooks/useScrollMotion'
 import { SectionHeading } from './components/SectionHeading'
 import { VideoSection } from './components/VideoSection'
 import { Bookshelf } from './components/Bookshelf'
+import { Essays } from './components/Essays'
 import { Interests } from './components/Interests'
 import { FootballSection } from './components/FootballSection'
 import { Contact } from './components/Contact'
@@ -43,7 +44,8 @@ function App() {
         </div>
       </section>
       <Bookshelf />
-      <Suspense fallback={<section id="travel" className="section map-loading"><SectionHeading number="05" title="Travel." /><p>Loading map…</p></section>}><TravelMap /></Suspense>
+      <Essays />
+      <Suspense fallback={<section id="travel" className="section map-loading"><SectionHeading number="06" title="Travel." /><p>Loading map…</p></section>}><TravelMap /></Suspense>
       <Interests />
       <FootballSection />
     </main>

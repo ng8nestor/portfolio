@@ -13,6 +13,8 @@ export type Project = {
   stack: string[]
   repo?: string
   demo?: string
+  /** 'private' when the live app sits behind a sign-in only you can pass. The repo then leads and the live link is labeled. */
+  demoAccess?: 'public' | 'private'
   logo?: string
   logoBackground?: string
   media?: { src: string; alt: string }
@@ -23,7 +25,8 @@ export const projects: Project[] = [
     id: 'nest-finance', name: 'nest finance', status: 'live', category: 'Personal finance',
     tagline: 'Debt payoff planner that shows you what interest is actually costing you.',
     repo: 'https://github.com/ng8nestor/nest-finance',
-    demo: 'https://nest-finance-nine.vercel.app',
+    // /demo is the public dashboard with sample cards; the root URL is the sign-up page.
+    demo: 'https://nest-finance-nine.vercel.app/demo',
     logo: '/logos/brand%20copy/nest-logo.png',
     media: {
       src: '/media/nest-finance-demo.gif',
@@ -50,6 +53,9 @@ export const projects: Project[] = [
     id: 'reprise', name: 'reprise', status: 'wip', category: 'Applied AI',
     logo: '/logos/reprise_logo%20copy.png', logoBackground: '#C54C6D',
     tagline: 'A daily review for the highlights in my physical books.',
+    repo: 'https://github.com/ng8nestor/reprise',
+    demo: 'https://reprise-five-kappa.vercel.app',
+    demoAccess: 'private',
     stack: ['TypeScript', 'React', 'Claude API', 'Supabase', 'Zod', 'Vercel'],
     description: [
       "A capture-and-review app for the books I read on paper. I photograph a highlighted page, and Claude's vision API extracts each passage, its highlighter color, and my handwritten margin codes: pink for the claim, yellow for the evidence, pen codes like RCT or n= for what kind of evidence it is. I correct anything it got wrong, then save.",

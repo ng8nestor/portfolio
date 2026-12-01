@@ -11,7 +11,8 @@ Local artwork used to identify Nestor’s selected films, albums, and football c
 - [godfather](https://en.wikipedia.org/wiki/The_Godfather) — `/media/godfather.jpg`
 - [godfather-ii](https://en.wikipedia.org/wiki/The_Godfather_Part_II) — `/media/godfather-ii.jpg`
 - [spiderman](https://en.wikipedia.org/wiki/Spider-Man_2) — `/media/spiderman.jpg`
-- [batman](https://www.dc.com/movies/the-batman-2022) — `/media/batman.jpg`
+- [ratatouille](https://en.wikipedia.org/wiki/Ratatouille_(film)) — `/media/ratatouille.jpg` (File:RatatouillePoster.jpg)
+- [batman](https://www.dc.com/movies/the-batman-2022) — `/media/batman.jpg` (not shown; kept in case The Batman returns)
 - [fc-barcelona](https://www.fcbarcelona.com/en/club/identitat/escut) — `/media/fc-barcelona.png`
 
 TV shows and podcasts have no supplied titles, so they retain explicit TODO entries with optional local cover paths.

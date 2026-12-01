@@ -19,9 +19,15 @@ function StatusLabel({ status }: { status: Project['status'] }) {
 
 function ProjectLinks({ project }: { project: Project }) {
   if (!project.repo && !project.demo) return null
+  // A live app nobody else can sign in to should not be the main button.
+  const openDemo = project.demo && project.demoAccess !== 'private' ? project.demo : null
+  const privateDemo = project.demo && !openDemo ? project.demo : null
   return <div className="project-links">
-    {project.demo ? <a className="project-demo" href={project.demo} target="_blank" rel="noreferrer">Open {project.name}<span aria-hidden="true">↗</span></a> : null}
-    {project.repo ? <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">Source code</a> : null}
+    {openDemo ? <a className="project-demo" href={openDemo} target="_blank" rel="noreferrer">Open {project.name}<span aria-hidden="true">↗</span></a> : null}
+    {project.repo ? (openDemo
+      ? <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">Source code</a>
+      : <a className="project-demo" href={project.repo} target="_blank" rel="noreferrer">View on GitHub<span aria-hidden="true">↗</span></a>) : null}
+    {privateDemo ? <a className="text-link" href={privateDemo} target="_blank" rel="noreferrer">Live app <span className="link-note">(private, single-user)</span></a> : null}
   </div>
 }
 

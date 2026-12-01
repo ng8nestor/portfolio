@@ -101,7 +101,7 @@ function AttendedMatches({ team }: { team: Football }) {
 
 export function FootballSection() {
   return <section id="football" className="section football-section" aria-label="Football">
-    <SectionHeading number="07" title="Football."><a href="#personal-xi" className="text-link">My all-time XI</a></SectionHeading>
+    <SectionHeading number="08" title="Football."><a href="#personal-xi" className="text-link">My all-time XI</a></SectionHeading>
     <div className="football-teams">{footballTeams.map(team => <FootballTeamCard key={team.id} team={team} />)}</div>
     <PersonalXI />
   </section>

@@ -6,6 +6,7 @@ export const sectionLinks: SectionLink[] = [
   { id: 'films', label: 'Films' },
   { id: 'about', label: 'About' },
   { id: 'books', label: 'Books' },
+  { id: 'essays', label: 'Essays' },
   { id: 'travel', label: 'Travel' },
   { id: 'index', label: 'Index' },
   { id: 'football', label: 'Football' },

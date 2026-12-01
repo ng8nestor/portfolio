@@ -35,12 +35,14 @@ export function rasterizeWorld(): DotAtlas {
   const land: string[] = []
   let count = 0
   const step = 5.1
+  // A third of the grid step: dense enough to read as land when the map sits in a narrower column.
+  const dotRadius = 1.65
   for (let row = 0, y = 2; y < canvas.height; row++, y += step * 0.866) {
     for (let x = 2 + (row % 2) * step / 2; x < canvas.width; x += step) {
       const pixel = (Math.floor(y) * canvas.width + Math.floor(x)) * 4
       if (pixels[pixel + 3] < 220) continue
       const id = countryForLabel.get(pixels[pixel])
-      const dot = `M${(x - 1.35).toFixed(1)},${y.toFixed(1)}a1.35,1.35 0 1,0 2.7,0a1.35,1.35 0 1,0 -2.7,0z`
+      const dot = `M${(x - dotRadius).toFixed(2)},${y.toFixed(1)}a${dotRadius},${dotRadius} 0 1,0 ${dotRadius * 2},0a${dotRadius},${dotRadius} 0 1,0 ${-dotRadius * 2},0z`
       if (id === undefined) land.push(dot)
       else { const group = paths.get(id) ?? []; group.push(dot); paths.set(id, group) }
       count++

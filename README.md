@@ -31,10 +31,10 @@ Edit arrays and objects under `src/data/`. Every file exports its type, and addi
 | `movies.ts` | Ranked movies, poster paths, and personal ratings |
 | `music.ts` | Ranked albums and artists, cover paths, Spotify profile and fallback |
 | `shows.ts` | TV recommendations |
-| `podcasts.ts` | Show, host, takeaway, optional link |
+| `podcasts.ts` | Show, host, quote and who said it, optional link |
 | `football.ts` | FC Barcelona and Selección Mexicana de Fútbol, attended matches, scores, stadiums, locations, photos |
 | `lineup.ts` | Personal XI, coach, shirt numbers, captain, pitch positions, optional player notes |
-| `bucketlist.ts` | Life list and completion state |
+| `essays.ts` | Published essays; empty shows “Coming soon” |
 | `navigation.ts` | Desktop section navigator labels and anchor order |
 
 For recommendation placeholders, replace their TODO fields and set `status: 'ready'`. Bucket-list completion is owned by this data file, not editable by visitors. Both project statuses render: nest finance is live and has visual primacy; reprise is in progress with no invented links.
@@ -65,7 +65,7 @@ Only the React/TypeScript Vite scaffold and requested D3 Geo, TopoJSON, world-at
 
 The 4-3-3 lineup is in `src/data/lineup.ts`. Edit the player array to change a shirt number, player, captain, pitch coordinates, or add a personal note. Positions intentionally reflect Nestor’s picks. Neuer defaults to number 1. The pitch and squad list select the same player; arrow keys navigate spatially across the pitch and sequentially through the squad list. Home and End select the first and last list entries. The lineup enters on scroll, can be replayed on demand, and respects reduced motion. No player photography or additional packages are required.
 
-The Football section follows the life bucket list and groups both teams with the XI. See [adding football matches](docs/football-content.md) for scores, venues, and photo instructions. Four attended matches are seeded with verified results and optional photo arrays. Scoring details expand with a keyboard-accessible toggle. The starred World Cup opener currently uses the June 11, 2026 match in Mexico City; the year was inferred from context. See `docs/football-sources.md` for source links.
+The Football section follows the Personal index and groups both teams with the XI. See [adding football matches](docs/football-content.md) for scores, venues, and photo instructions. Four attended matches are seeded with verified results and optional photo arrays. Scoring details expand with a keyboard-accessible toggle. The starred World Cup opener currently uses the June 11, 2026 match in Mexico City; the year was inferred from context. See `docs/football-sources.md` for source links.
 
 Match records use a ticket treatment with perforated stubs, a pointer-responsive tilt, and a gold accent on the favorite. View memories opens a native photo-and-notes dialog; edit `photos` and `note` in `src/data/football.ts` to fill it. Both ticket and book motion stop under reduced-motion preferences.
 
