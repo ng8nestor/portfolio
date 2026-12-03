@@ -4,7 +4,7 @@ My personal site: the software I've built, plus the films, books, writing and tr
 
 **Live → [nestor-gonzalez-portfolio.vercel.app](https://nestor-gonzalez-portfolio.vercel.app)**
 
-Built with AI coding agents (Claude Code). For my main engineering projects, see [nest finance](https://github.com/ng8nestor/nest-finance) and [reprise](https://github.com/ng8nestor/reprise).
+Built with Claude Code as an experiment in AI-assisted development. For my main engineering projects, see [nest finance](https://github.com/ng8nestor/nest-finance) and [reprise](https://github.com/ng8nestor/reprise).
 
 ## What's on the site
 
