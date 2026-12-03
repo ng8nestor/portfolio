@@ -45,7 +45,7 @@ function Decisions({ project }: { project: Project }) {
   </div>
 }
 
-/** The shipped product, presented like a product page: claim, product, features, then the thinking. */
+/** A live project with product media, presented like a product page: claim, product, features, then the thinking. */
 function Showcase({ project }: { project: Project }) {
   return <article className="project-card project-primary" aria-labelledby={`project-${project.id}`}>
     <header className="showcase-head">
@@ -93,7 +93,7 @@ export function Projects() {
   return <section id="work" className="section projects-section" aria-label="Selected projects">
     <SectionHeading number="01" title="Selected work." />
     <div className="project-list">
-      {ordered.map(project => project.status === 'live' ? <Showcase key={project.id} project={project} /> : <CompactProject key={project.id} project={project} />)}
+      {ordered.map(project => project.status === 'live' && project.media ? <Showcase key={project.id} project={project} /> : <CompactProject key={project.id} project={project} />)}
     </div>
   </section>
 }

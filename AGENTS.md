@@ -1,6 +1,6 @@
 # Portfolio conventions
 
-Work only in /Users/ng/dev/portfolio. This project was moved from /Users/ng/dev/portfolio/portfolio_chatgpt. Do not modify other projects. Keep caches and generated artifacts in this project.
+Work only inside this repository. Do not modify other projects. Keep caches and generated artifacts in this project.
 
 ## Stack
 React, Vite, strict TypeScript, Tailwind CSS v4 via @tailwindcss/vite. Vercel serves dist and the serverless route in api/spotify.ts. This is not Next.js or Create React App. Never install, import, or run react-scripts. Use npm and keep package-lock.json current. Do not use forced peer-dependency installation flags.

@@ -50,7 +50,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'reprise', name: 'reprise', status: 'wip', category: 'Applied AI',
+    id: 'reprise', name: 'reprise', status: 'live', category: 'Applied AI',
     logo: '/logos/reprise_logo%20copy.png', logoBackground: '#C54C6D',
     tagline: 'A daily review for the highlights in my physical books.',
     repo: 'https://github.com/ng8nestor/reprise',
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'React', 'Claude API', 'Supabase', 'Zod', 'Vercel'],
     description: [
       "A capture-and-review app for the books I read on paper. I photograph a highlighted page, and Claude's vision API extracts each passage, its highlighter color, and my handwritten margin codes: pink for the claim, yellow for the evidence, pen codes like RCT or n= for what kind of evidence it is. I correct anything it got wrong, then save.",
-      'Each day it resurfaces 5–10 highlights using spaced repetition, so passages I already know come back less often. Currently building the extraction pipeline and evaluating it against 20 hand-labeled pages from my own books, with accuracy measured per field.',
+      'Each day it resurfaces 5–10 highlights using spaced repetition, so passages I already know come back less often. I measured the extraction against human-corrected labels: on 16 held-out pages (42 highlights), it found 97.6% of the highlights with 91.1% precision.',
     ],
     technicalDecisions: [],
   },
