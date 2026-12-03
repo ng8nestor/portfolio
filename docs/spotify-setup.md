@@ -14,7 +14,7 @@ The site ships with a quiet static fallback. Recently played music requires your
 From your project folder:
 
 ```bash
-cd /Users/ng/dev/portfolio
+cd portfolio
 if [ ! -f .env.local ]; then cp .env.example .env.local; fi
 ```
 
